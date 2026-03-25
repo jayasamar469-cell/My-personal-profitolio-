@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachin Gupta | Web Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- STYLES PRESERVED: RED/DARK THEME --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fdfdfd;
+        }
+
+        header {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid #d32f2f;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 2rem 0;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .intro {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #d32f2f;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #eee;
+            padding: 2rem;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: #d32f2f;
+            margin-top: 0;
+        }
+
+        .contact-section {
+            background: #1a1a1a;
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input,
+        textarea {
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background: #222;
+            color: #fff;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background: #d32f2f;
+            color: #fff;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #b71c1c;
+        }
+
+        /* Floating WhatsApp Button (Professional General Contact) */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            width: 420px;
+            height: 85vh;
+            background: #fff;
+            border: 10px solid #333;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #d32f2f;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 3001;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem;
+            background: #000;
+            color: #888;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Modern Web Solutions</h1>
+        <p>Empowering Local Businesses in Nepal through Digital Excellence</p>
+    </header>
+
+    <div class="container">
+        <div class="intro">
+            <h2>Hi, I'm Sachin Gupta.</h2>
+            <p>Expert in Bhadrapur for mobile-first web design. I create functional business tools like the ones below.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Iron Haven Gym</h3>
+                <p>Advanced gym portal with BMI calculation tools and membership intake forms.</p>
+                <button onclick="openDemo('gym')" class="btn">Launch Full Demo</button>
+            </div>
+
+            <div class="card">
+                <h3>La De Costa Cafe</h3>
+                <p>Full-stack digital menu with live cart system and direct WhatsApp ordering.</p>
+                <button onclick="openDemo('cafe')" class="btn">Launch Full Demo</button>
+            </div>
+        </div>
+
+        <div class="contact-section" id="contact">
+            <h2 style="margin-top:0; color: #d32f2f;">Inquiry Form</h2>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/jayasamar469@gmail.com" method="POST">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                        <input type="email" name="email" placeholder="Email Address" required>
+                        <textarea name="message" rows="5" placeholder="Tell me about your business website needs..." required></textarea>
+                        <button type="submit" class="btn">Send Email to Sachin</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt" style="color:#d32f2f"></i> Bhadrapur, Jhapa, Nepal</p>
+                    <p><i class="fas fa-phone" style="color:#d32f2f"></i> +977 9806018899</p>
+                    <p><i class="fas fa-envelope" style="color:#d32f2f"></i> jayasamar469@gmail.com</p>
+                    <br>
+                    <a href="https://wa.me/9779806018899?text=Hi%20Sachin,%20I%20am%20interested%20in%20working%20with%20you%20on%20a%20project." target="_blank" class="btn" style="background:#25d366"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/9779806018899?text=Hello%20Sachin!%20I%20saw%20your%20portfolio." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="demoModal" class="modal">
+        <span class="close-modal" onclick="closeDemo()">&times;</span>
+        <div class="modal-content">
+            <iframe id="demoFrame"></iframe>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Sachin Gupta | Professional Web Developer</p>
+    </footer>
+
+    <script>
+        // FULL CAFE CODE WITH SPECIFIC ORDERING LOGIC
+        const fullCafeCode = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+        <style>
+            body { margin: 0; font-family: "Poppins", sans-serif; background: #f9f9f9; padding-bottom: 100px; }
+            header { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=500"); height: 200px; background-size: cover; color: white; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+            .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 15px; }
+            .item { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+            .item img { width: 100%; height: 120px; object-fit: cover; }
+            .info { padding: 12px; }
+            .price { color: #ff6b6b; font-weight: bold; }
+            .add-btn { background: #2d3436; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; float: right; cursor: pointer; }
+            .cart-bar { position: fixed; bottom: 20px; left: 5%; width: 90%; background: #2d3436; color: white; padding: 15px; border-radius: 50px; display: flex; justify-content: space-between; align-items: center; }
+            .checkout { background: #feca57; color: black; padding: 8px 20px; border-radius: 20px; text-decoration: none; font-weight: bold; }
+        </style>
+    </head>
+    <body>
+        <header><h1>La De Costa</h1><p>Cafe Menu Demo</p></header>
+        <div class="menu-grid" id="menu"></div>
+        <div class="cart-bar">
+            <div><span id="c-count">0</span> Items | Rs. <span id="c-total">0</span></div>
+            <a href="javascript:void(0)" onclick="checkout()" class="checkout">Place Order</a>
+        </div>
+        <script>
+            const p = [
+                {id:1, n:"Sea Salt Latte", p:450, i:"https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300"},
+                {id:2, n:"Costa Croissant", p:280, i:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=300"},
+                {id:3, n:"Avocado Toast", p:550, i:"https://images.unsplash.com/photo-1525351484163-7529414344d8?w=300"},
+                {id:4, n:"Cold Brew", p:380, i:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300"}
+            ];
+            let cart = [];
+            document.getElementById('menu').innerHTML = p.map(x => \`
+                <div class="item">
+                    <img src="\${x.i}">
+                    <div class="info">
+                        <div style="font-size:0.85rem; font-weight:600; min-height:40px;">\${x.n}</div>
+                        <span class="price">Rs. \${x.p}</span>
+                        <button class="add-btn" onclick="add(\${x.id})">+</button>
+                    </div>
+                </div>\`).join('');
+
+            function add(id) {
+                cart.push(p.find(item => item.id === id));
+                document.getElementById('c-count').innerText = cart.length;
+                document.getElementById('c-total').innerText = cart.reduce((s, x) => s + x.p, 0);
+            }
+
+            function checkout() {
+                if(cart.length === 0) return alert("Select items first!");
+                let text = "Order from La De Costa:%0A" + cart.map(x => "- " + x.n).join("%0A");
+                window.open("https://wa.me/9779806018899?text=" + text);
+            }
+        <\/script>
+    </body>
+    </html>`;
+
+        // THE FULL GYM CODE
+        const fullGymCode = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            body { background: #000; color: white; font-family: 'Montserrat', sans-serif; margin: 0; }
+            header { padding: 30px; border-bottom: 2px solid #fbff00; text-align: center; font-family: 'Bebas Neue'; color: #fbff00; font-size: 2.5rem; }
+            .hero { padding: 60px 20px; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800'); background-size: cover; text-align:center;}
+            h1 { font-family: 'Bebas Neue'; font-size: 4rem; margin: 0; }
+            .card { background: #111; padding: 25px; margin: 20px; border-radius: 10px; border: 1px solid #333; }
+            input { width: 100%; padding: 15px; margin: 10px 0; background: #000; border: 1px solid #444; color: white; box-sizing: border-box; }
+            .g-btn { background: #fbff00; color: #000; width: 100%; padding: 15px; border: none; font-weight: bold; cursor: pointer; font-size: 1rem; }
+        </style>
+    </head>
+    <body>
+        <header>IRON HAVEN GYM</header>
+        <div class="hero"><h1>STRONGER<br>EVERY DAY</h1></div>
+        <div class="card">
+            <h2 style="color:#fbff00; font-family:'Bebas Neue';">BMI ANALYZER</h2>
+            <input type="number" id="w" placeholder="Weight in KG">
+            <input type="number" id="h" placeholder="Height in CM">
+            <button class="g-btn" onclick="calc()">GET RESULT</button>
+            <p id="res" style="text-align:center; margin-top:15px; font-weight:bold; color:#fbff00;"></p>
+        </div>
+        <div class="card">
+            <h2 style="color:#fbff00; font-family:'Bebas Neue';">NEW MEMBER INTAKE</h2>
+            <input type="text" placeholder="Full Name">
+            <input type="tel" placeholder="Contact Number">
+            <button class="g-btn">REGISTER NOW</button>
+        </div>
+        <script>
+            function calc() {
+                let w = document.getElementById('w').value;
+                let h = document.getElementById('h').value / 100;
+                if(w && h) {
+                    let bmi = (w / (h*h)).toFixed(1);
+                    document.getElementById('res').innerText = "Your BMI: " + bmi;
+                }
+            }
+        <\/script>
+    </body>
+    </html>`;
+
+        const modal = document.getElementById('demoModal');
+        const frame = document.getElementById('demoFrame');
+
+        function openDemo(type) {
+            modal.style.display = 'flex';
+            frame.srcdoc = (type === 'cafe') ? fullCafeCode : fullGymCode;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDemo() {
+            modal.style.display = 'none';
+            frame.srcdoc = '';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body>
+
+</html>
